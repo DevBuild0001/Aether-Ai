@@ -400,6 +400,10 @@ app.get('*', (_req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
-app.listen(PORT, () => {
-  console.log(`⚡ AetherAI live on port ${PORT} (${GEMINI_PRIMARY_MODEL} -> ${GEMINI_FALLBACK_MODEL})`);
-});
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`⚡ AetherAI live on port ${PORT} (${GEMINI_PRIMARY_MODEL} -> ${GEMINI_FALLBACK_MODEL})`);
+  });
+}
+
+export default app;
